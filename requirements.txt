@@ -1,0 +1,8 @@
+
+selenium
+pytest
+pytest-html
+webdriver-manager
+playwright
+pytest-playwright
+requests

@@ -1,0 +1,4 @@
+$kind: collection
+description: GET, POST, PUT and DELETE API tests. JSONPlaceholder simulates write operations; changes are not persisted.
+variables:
+  baseUrl: https://jsonplaceholder.typicode.com

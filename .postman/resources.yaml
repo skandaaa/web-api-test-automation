@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0ed8c635-f614-4b85-86f3-fefe9f2575bf
+
+localResources:
+  collections:
+    - ../JSONPlaceholder_API_Testing.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/JSONPlaceholder API Testing: 0427765c-5a38-40a5-af40-f4e116647a57

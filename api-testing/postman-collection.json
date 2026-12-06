@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "JSONPlaceholder API Testing",
+    "description": "GET, POST, PUT and DELETE API tests. JSONPlaceholder simulates write operations; changes are not persisted.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Retrieve Post 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://jsonplaceholder.typicode.com/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Required response fields exist', () => { const d = pm.response.json(); ['userId','id','title','body'].forEach(k => pm.expect(d).to.have.property(k)); });",
+              "pm.test('Response time is below 2000 ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST - Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://jsonplaceholder.typicode.com/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA Automation Test\",\n  \"body\": \"Created using Postman API testing\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "pm.test('Created post matches request', () => { const d = pm.response.json(); pm.expect(d.title).to.eql('QA Automation Test'); pm.expect(d.body).to.eql('Created using Postman API testing'); pm.expect(d.userId).to.eql(1); pm.expect(d).to.have.property('id'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT - Update Post 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated QA Automation Test\",\n  \"body\": \"Updated using Postman API testing\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Updated fields match request', () => { const d = pm.response.json(); pm.expect(d.id).to.eql(1); pm.expect(d.title).to.eql('Updated QA Automation Test'); pm.expect(d.body).to.eql('Updated using Postman API testing'); pm.expect(d.userId).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Delete Post 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "https://jsonplaceholder.typicode.com/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response body is empty object', () => pm.expect(pm.response.json()).to.eql({}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

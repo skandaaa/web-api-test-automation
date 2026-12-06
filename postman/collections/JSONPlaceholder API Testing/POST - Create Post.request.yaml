@@ -1,0 +1,26 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "QA Automation Test",
+      "body": "Created using Postman API testing",
+      "userId": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', () => pm.response.to.have.status(201));
+      const data = pm.response.json();
+      pm.test('Created response contains submitted values', () => {
+        pm.expect(data.title).to.eql('QA Automation Test');
+        pm.expect(data.body).to.eql('Created using Postman API testing');
+        pm.expect(data.userId).to.eql(1);
+        pm.expect(data).to.have.property('id');
+      });
+    language: text/javascript
+order: 2000

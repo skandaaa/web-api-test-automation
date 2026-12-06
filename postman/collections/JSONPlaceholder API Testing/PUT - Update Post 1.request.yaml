@@ -1,0 +1,26 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts/1
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": 1,
+      "title": "Updated QA Automation Test",
+      "body": "Updated using Postman API testing",
+      "userId": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', () => pm.response.to.have.status(200));
+      const data = pm.response.json();
+      pm.test('Response contains updated values', () => {
+        pm.expect(data.id).to.eql(1);
+        pm.expect(data.title).to.eql('Updated QA Automation Test');
+        pm.expect(data.body).to.eql('Updated using Postman API testing');
+      });
+    language: text/javascript
+order: 3000
